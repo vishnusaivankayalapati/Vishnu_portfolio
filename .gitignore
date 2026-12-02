@@ -1,0 +1,70 @@
+# ---------------------------------------------
+# Portfolio site: static HTML/CSS/JS, no build step
+# ---------------------------------------------
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Claude Code (local tooling, not part of the site)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Personal documents (resume source files are not part of the site)
+*.docx
+*.doc
+*.pdf
+
+# Python (local dev server)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (in case tooling is added later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json.bak
+
+# Build / deploy output
+dist/
+build/
+.cache/
+.parcel-cache/
+.vercel/
+.netlify/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+tmp/
+temp/

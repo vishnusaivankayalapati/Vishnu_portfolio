@@ -1,0 +1,32 @@
+/* Overview section: holographic flip cards */
+.ov-stage{position:relative;border-radius:24px;padding:clamp(16px,3vw,28px);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--bd)}
+.a-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.a-grid .flip{grid-column:span 2}
+.a-grid .flip:nth-child(n+4){grid-column:span 3}
+@media(max-width:860px){.a-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.a-grid .flip,.a-grid .flip:nth-child(n+4){grid-column:span 1}.a-grid .flip:last-child{grid-column:1/-1}}
+@media(max-width:520px){.a-grid{grid-template-columns:minmax(0,1fr)}.a-grid .flip:last-child{grid-column:auto}}
+
+.flip{perspective:1100px;height:230px;cursor:pointer;border-radius:20px}
+.flip .fin{position:relative;height:100%;transition:transform .8s var(--ease);transform-style:preserve-3d}
+.flip.f .fin{transform:rotateY(180deg)!important}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:24px;overflow:hidden}
+.face.front{background:radial-gradient(260px 200px at 100% 0,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),#0b1224}
+.face.front::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.flip:hover .face.front::after{opacity:1}
+.face.back{transform:rotateY(180deg);background:radial-gradient(300px 220px at 0 100%,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%),#0d1530}
+.face::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,var(--a),transparent 50%,var(--b));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.face .num{font-size:4.2rem;font-weight:800;letter-spacing:-.045em;line-height:.95;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--a) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.face .lbl{margin-top:12px;font-size:.95rem;color:var(--mu)}
+.face .fic{position:absolute;right:20px;top:20px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 18%,transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.face .fic svg{width:22px;height:22px;stroke:var(--a);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.face .fhint{position:absolute;bottom:18px;left:24px;font-family:var(--mono);font-size:.7rem;color:var(--a);display:flex;align-items:center;gap:6px}
+.face .fhint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a);animation:blink 1.2s infinite}
+.back h5{font-size:.8rem;font-family:var(--mono);color:var(--a);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.brow{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font-size:.8rem;margin-bottom:9px}
+.brow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow i{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.brow i u{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1s var(--ease) .35s}
+.flip.f .brow i u{width:var(--w)}
+.brow b{text-align:right;font-family:var(--mono);font-size:.75rem}
+.flip:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.flip .fin{transition:none}.brow i u{transition:none}}

@@ -1,0 +1,49 @@
+/* Workflow section: 3D data hall */
+.wf-v{display:none}
+.wf-v.show{display:block;animation:wfIn .6s var(--ease)}
+@keyframes wfIn{from{opacity:0;transform:translateY(14px)}}
+.wf-note{font-family:var(--mono);font-size:.64rem;color:#475569;letter-spacing:.06em}
+
+/* ---------- premium shell ---------- */
+.px{--a:#22d3ee;--b:#a78bfa;--r:#f43f5e;--g:#10b981;position:relative;border-radius:28px;overflow:hidden;background:#03060d;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(34,211,238,.04) inset,0 50px 120px -60px rgba(34,211,238,.45),0 30px 60px -40px rgba(0,0,0,.9)}
+.px::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.5),transparent 30%,transparent 70%,rgba(167,139,250,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:5}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-radius:18px}
+.hud-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:#cbd5e1;padding:7px 12px;border-radius:99px}
+.hud-chip i{width:7px;height:7px;border-radius:50%;background:var(--dot,#10b981);box-shadow:0 0 10px var(--dot,#10b981);animation:pulse 1.6s infinite}
+
+/* premium stepper rail */
+.prail{position:relative;display:grid;grid-template-columns:repeat(6,1fr);padding:22px 10px 6px}
+.prail .trk,.prail .fill{position:absolute;top:41px;left:calc(100%/12);height:2px;border-radius:2px}
+.prail .trk{right:calc(100%/12);background:rgba(255,255,255,.08)}
+.prail .fill{width:0;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 12px var(--a);transition:width .8s var(--ease)}
+.prail button{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:#64748b;cursor:pointer;font-family:inherit;padding:0 4px}
+.prail .nd{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.78rem;font-weight:700;background:#060b16;border:1.5px solid rgba(255,255,255,.14);color:#94a3b8;transition:.5s var(--ease);z-index:1}
+.prail button.done .nd{border-color:var(--a);color:var(--a);background:rgba(34,211,238,.08)}
+.prail button.on .nd{background:linear-gradient(135deg,var(--a),var(--b));color:#03060d;border-color:transparent;transform:scale(1.15);box-shadow:0 0 0 6px rgba(34,211,238,.12),0 0 30px rgba(34,211,238,.6)}
+.prail button.on .nd::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--a);animation:prRing 1.8s ease-out infinite}
+@keyframes prRing{from{transform:scale(.9);opacity:1}to{transform:scale(1.7);opacity:0}}
+.prail .lb{font-size:.74rem;font-weight:600;text-align:center;line-height:1.2;transition:color .4s}
+.prail button.on .lb,.prail button.done .lb{color:#e2e8f0}
+@media(max-width:640px){.prail .lb{display:none}.prail .nd{width:32px;height:32px;font-size:.68rem}.prail .trk,.prail .fill{top:37px}}
+.pcap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 22px}
+@media(max-width:640px){.pcap{grid-template-columns:minmax(0,1fr);gap:10px}}
+.pcap .big{font-size:3.2rem;font-weight:800;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,#fff,rgba(255,255,255,.2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pcap h5{font-size:1.25rem;letter-spacing:-.02em}
+.pcap p{color:#94a3b8;font-size:.9rem;margin-top:2px}
+.pcap .txt{animation:wfIn .5s var(--ease)}
+.pctl{display:flex;gap:6px}
+.pctl button{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e2e8f0;cursor:pointer;transition:.2s;font-size:.85rem}
+.pctl button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+
+/* ---------- P1: 3D data hall ---------- */
+.p3d{height:min(78vh,680px);min-height:520px}
+.p3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.p3d canvas:active{cursor:grabbing}
+.p3d .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(3,6,13,.85));z-index:1}
+.p3d .top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px;z-index:2;pointer-events:none;flex-wrap:wrap}
+.p3d .bottom{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+.p3d .load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;color:#64748b;z-index:1}
+.p3d .stat{font-family:var(--mono);font-size:.7rem;color:#cbd5e1;padding:10px 14px;display:grid;gap:4px;min-width:180px}
+.p3d .stat b{font-size:.95rem;transition:color .4s}
+@media(max-width:640px){.p3d{height:640px}.p3d .stat{display:none}.p3d .pcap{grid-template-columns:auto minmax(0,1fr);padding:10px 14px}.p3d .pcap p{display:none}.p3d .pcap .big{font-size:2rem}.p3d .pcap .pctl{grid-column:1/-1}}
+
